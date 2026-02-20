@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@200..1000&family=Space+Grotesk:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Base - Deep Space Black */
+  --background: 240 10% 4%;
+  --foreground: 0 0% 100%;
+
+  /* Primary - Neon Cyan/Blue */
+  --primary: 190 100% 50%;
+  --primary-foreground: 240 10% 4%;
+
+  /* Secondary - Deep Indigo/Purple */
+  --secondary: 260 60% 15%;
+  --secondary-foreground: 210 40% 98%;
+
+  /* Accents - Neon Purple */
+  --accent: 280 100% 65%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Muted - Grayish Blue */
+  --muted: 215 20% 15%;
+  --muted-foreground: 215 20% 65%;
+
+  /* Cards - Glassmorphic */
+  --card: 240 10% 6%;
+  --card-foreground: 0 0% 100%;
+
+  --border: 240 10% 15%;
+  --input: 240 10% 15%;
+  --ring: 190 100% 50%;
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: 'Cairo', 'Space Grotesk', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cairo', 'Oxanium', sans-serif;
+    @apply tracking-tight font-bold uppercase;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(6, 182, 212, 0.5), 0 0 20px rgba(6, 182, 212, 0.3);
+  }
+  
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-md border border-white/10 shadow-xl;
+  }
+
+  .neon-border {
+    @apply border border-primary/50 shadow-[0_0_15px_rgba(6,182,212,0.3)];
+  }
+
+  .grid-bg {
+    background-size: 50px 50px;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    mask-image: linear-gradient(to bottom, black 40%, transparent 100%);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
+}
